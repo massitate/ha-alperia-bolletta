@@ -15,7 +15,7 @@ from .const import (
 )
 
 
-def _num(maximum: float, step: float = 0.000001):
+def _num(maximum: float, step="any"):
     return selector.NumberSelector(
         selector.NumberSelectorConfig(
             min=0, max=maximum, step=step, mode=selector.NumberSelectorMode.BOX
