@@ -1,0 +1,11 @@
+{
+  "domain": "alperia_bolletta",
+  "name": "Alperia Bolletta",
+  "codeowners": ["@massitate"],
+  "config_flow": true,
+  "documentation": "https://github.com/massitate/ha-alperia-bolletta",
+  "issue_tracker": "https://github.com/massitate/ha-alperia-bolletta/issues",
+  "iot_class": "calculated",
+  "requirements": [],
+  "version": "0.1.0"
+}

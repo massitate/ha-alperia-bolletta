@@ -1,0 +1,47 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Alperia Bolletta",
+        "description": "Scegli il sensore dei consumi del MESE (kWh) e controlla le tariffe.",
+        "data": {
+          "source_entity": "Sensore consumo mensile (kWh)",
+          "power_kw": "Potenza impegnata (kW)",
+          "energy_price": "Prezzo energia F0 (€/kWh)",
+          "loss_pct": "Perdite di rete (0,10 = 10%)",
+          "dispatch_price": "Dispacciamento (€/kWh)",
+          "grid_variable_price": "Rete + oneri, quota consumi (€/kWh)",
+          "fixed_sale": "Quota fissa vendita (€/mese)",
+          "fixed_grid": "Quota fissa rete (€/mese)",
+          "power_price": "Quota potenza (€/kW al mese)",
+          "excise": "Accisa (€/kWh)",
+          "vat": "IVA (0,10 = 10%)",
+          "tv_fee": "Canone TV (€ a rata)",
+          "tv_months": "Rate canone TV (1 = solo gennaio ... 10 = gennaio-ottobre)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tariffe Alperia",
+        "data": {
+          "source_entity": "Sensore consumo mensile (kWh)",
+          "power_kw": "Potenza impegnata (kW)",
+          "energy_price": "Prezzo energia F0 (€/kWh)",
+          "loss_pct": "Perdite di rete (0,10 = 10%)",
+          "dispatch_price": "Dispacciamento (€/kWh)",
+          "grid_variable_price": "Rete + oneri, quota consumi (€/kWh)",
+          "fixed_sale": "Quota fissa vendita (€/mese)",
+          "fixed_grid": "Quota fissa rete (€/mese)",
+          "power_price": "Quota potenza (€/kW al mese)",
+          "excise": "Accisa (€/kWh)",
+          "vat": "IVA (0,10 = 10%)",
+          "tv_fee": "Canone TV (€ a rata)",
+          "tv_months": "Rate canone TV (1 = solo gennaio ... 10 = gennaio-ottobre)"
+        }
+      }
+    }
+  }
+}
