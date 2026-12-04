@@ -1,0 +1,62 @@
+# Scheda dashboard per Alperia Bolletta
+#
+# PRIMA DI INCOLLARLA: sostituisci i tre nomi di entità qui sotto con quelli della TUA installazione.
+# Trovi i nomi in Impostazioni -> Dispositivi e servizi -> Alperia Bolletta -> Entità
+# (clicca l'entità, poi l'ingranaggio: il nome si chiama "ID entità").
+#
+#   TOTALE_CON_CANONE   = sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_con_canone_tv
+#   TOTALE_SENZA_CANONE = sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_senza_canone_tv
+#   COSTO_MEDIO         = sensor.camera_matrimoniale_alperia_bolletta_costo_medio_al_kwh
+#
+# Usa "Trova e sostituisci" del tuo editor (o la parte "camera_matrimoniale") per cambiarli tutti insieme.
+type: vertical-stack
+cards:
+  - type: heading
+    heading: Bolletta Alperia stimata
+    heading_style: title
+    icon: mdi:flash
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+      - type: tile
+        entity: sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_con_canone_tv
+        name: Totale da pagare
+        icon: mdi:cash-multiple
+        color: blue
+        vertical: true
+      - type: gauge
+        entity: sensor.camera_matrimoniale_alperia_bolletta_costo_medio_al_kwh
+        name: Costo medio al kWh
+        min: 0
+        max: 1
+        needle: true
+        segments:
+          - from: 0
+            color: "#43a047"
+          - from: 0.3
+            color: "#fbc02d"
+          - from: 0.6
+            color: "#e53935"
+  - type: heading
+    heading: Dettaglio del mese
+    heading_style: subtitle
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+      - type: tile
+        entity: sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_con_canone_tv
+        name: Consumo (kWh)
+        icon: mdi:transmission-tower
+        color: purple
+        state_content: kwh_mese
+      - type: tile
+        entity: sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_con_canone_tv
+        name: Quota consumi (€)
+        icon: mdi:flash
+        color: amber
+        state_content: quota_consumi
+      - type: tile
+        entity: sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_con_canone_tv
+        name: Quota fissa (€)
