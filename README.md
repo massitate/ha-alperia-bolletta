@@ -39,24 +39,74 @@ Come controllare: nella Dashboard Energia, il valore "Consumo dalla rete" di un 
 1. Impostazioni → Dispositivi e servizi → **Aggiungi integrazione** → **Alperia Bolletta**.
 2. Scegli il sensore mensile creato prima e controlla le tariffe e la potenza impegnata (kW).
 
-I valori predefiniti sono quelli della bolletta di ottobre 2026.
+I valori predefiniti sono quelli di una bolletta Alperia recente: **controllali e sostituiscili con quelli della tua bolletta** (vedi "Aggiornare le tariffe").
 
 ### Se il sensore non compare nell'elenco
 Un helper appena creato non ha ancora valore né unità di misura e può non comparire. Aspetta che il contatore dei prelievi aumenti (si popola al primo prelievo dalla rete) e riprova.
 
 ## 4. Aggiornare le tariffe
 
-Alcune voci cambiano nel tempo. Aggiornale da Impostazioni → Dispositivi e servizi → Alperia Bolletta → **Configura**, copiando i valori dalla bolletta (pagina del dettaglio):
+Le tariffe si modificano da **Impostazioni → Dispositivi e servizi → Alperia Bolletta → Configura**. Dopo il salvataggio l'integrazione si ricarica da sola e i sensori si ricalcolano con i nuovi valori.
 
-- **Dispacciamento** (€/kWh): cambia ogni mese.
-- **Rete + oneri di sistema** (€/kWh), **quota fissa rete**, **quota potenza**: cambiano quando ARERA aggiorna le tariffe.
-- Prezzo energia, quota fissa vendita, accisa e IVA cambiano raramente.
+Tutti i valori vanno copiati da una **bolletta Alperia**, usando gli stessi nomi che ci trovi scritti. Come separatore decimale usa il **punto** (per esempio `0.014642`).
 
-Il **canone TV** si somma per le prime rate dell'anno (di default da gennaio a ottobre, come in bolletta).
+### Dove sono le voci nella bolletta
+
+- **Lo "Scontrino dell'energia":** il riepilogo, con *Quota Consumi*, *Quota Fissa*, *Quota Potenza*, *Accise e IVA*, *Totale bolletta* e *Totale da pagare*.
+- **Le pagine di dettaglio:** *Spesa per la vendita di energia elettrica*, *Spesa per la rete*, *Accise*, *Oneri generali di sistema* e *Dettaglio IVA*. È qui che trovi i prezzi unitari.
+- **Il "Box dell'offerta":** le caratteristiche dell'offerta, compresa la data di scadenza delle condizioni economiche.
+
+La posizione delle pagine può cambiare da una bolletta all'altra: cerca i titoli delle sezioni.
+
+### Corrispondenza campo per campo
+
+| Campo in Configura | Dove trovarlo nella bolletta | Quanto cambia |
+|---|---|---|
+| **Potenza impegnata (kW)** | Intestazione dello Scontrino: *Potenza impegnata* | Solo se cambi la potenza del contatore |
+| **Prezzo energia F0 (€/kWh)** | *Spesa per la vendita di energia elettrica* → *quota per consumi* → riga **"Prezzo fisso - F0"** | Fisso per tutta la durata del contratto, se l'offerta è a prezzo fisso. Se l'offerta è variabile va aggiornato ogni mese |
+| **Perdite di rete** | Stessa sezione, riga **"Prezzo Perdite di rete - Prezzo fisso - F0"**: la quantità è una percentuale dei kWh (0,10 = 10%) | Non cambia: è fissata dal contratto |
+| **Dispacciamento (€/kWh)** | Stessa sezione, riga **"Art. 48 TIV (corrispettivo a copertura dei costi di dispacciamento e approvvigionamento della capacità) - F0"**. Lo stesso valore è nel *Box dell'offerta*, alla voce "prezzo dispacciamento F0" | **Cambia ogni mese** |
+| **Rete + oneri, quota consumi (€/kWh)** | Scontrino, riga **"di cui spese per la rete e gli oneri generali di sistema"** sotto *Quota Consumi*, colonna Prezzo medio | Cambia quando ARERA aggiorna le tariffe |
+| **Quota fissa vendita (€/mese)** | *Spesa per la vendita di energia elettrica* → *quota fissa* → riga **"Oneri CVS"** | Fissa per la durata del contratto |
+| **Quota fissa rete (€/mese)** | *Spesa per la rete* → *quota fissa* → riga **"T1 DIS - Fissa"** | Cambia quando ARERA aggiorna le tariffe |
+| **Quota potenza (€/kW al mese)** | Scontrino, **"Quota Potenza"**, colonna Prezzo medio (€/kW) | Cambia quando ARERA aggiorna le tariffe |
+| **Accisa (€/kWh)** | *Dettaglio imposte e accise* → **"Accisa energia elettrica (assoggettato)"**, colonna Costo unitario | Cambia solo se cambia la legge |
+| **IVA (0,10 = 10%)** | *Dettaglio IVA* → **"Iva ridotta 10%"**, colonna Aliquota | Cambia solo se cambia la legge |
+| **Canone TV (€ a rata)** | **"Canone di abbonamento alla televisione per uso privato"** (tra gli *Altri addebiti*) | Cambia solo se cambia l'importo del canone |
+| **Rate canone TV** | Non è nella bolletta: il canone si paga in 10 rate, da gennaio a ottobre | Non cambia |
+
+**Nota su "Rete + oneri, quota consumi":** in bolletta non c'è un solo prezzo, ma più righe separate (*T3 DIS*, *UC3*, *UC6* nella *Spesa per la rete*, e *ARIM*, *ASOS* negli *Oneri generali di sistema*). Il valore da usare è quello già riassunto nello Scontrino, nella riga "di cui spese per la rete e gli oneri generali di sistema". Se invece sommi tu le righe, il risultato può differire all'ultima cifra, perché la bolletta arrotonda ogni riga al centesimo.
+
+### Le voci che cambiano davvero
+
+**1. Dispacciamento: ogni mese.** È la voce che cambia più spesso. Lo trovi nella bolletta appena arrivata, alla riga "Art. 48 TIV" della *Spesa per la vendita di energia elettrica*. Nel *Box dell'offerta* compare come "prezzo dispacciamento F0" e può differire all'ultima cifra: usa il valore della riga di dettaglio.
+
+**2. Rete e oneri di sistema, quota fissa di rete e quota potenza: quando ARERA aggiorna le tariffe.** Sono tariffe uguali per tutti i fornitori, stabilite dall'autorità, e non dipendono da Alperia. Le trovi in anticipo, rispetto alla bolletta, sul sito ARERA (il link è anche nelle condizioni tecnico economiche della tua offerta):
+www.arera.it/consumatori/valori-rete-oneri-domestici-ee
+Dopo un aggiornamento, il modo più semplice è guardare la prima bolletta con i nuovi valori e copiare i prezzi indicati nella tabella.
+
+**3. Tutto il resto: raramente.** Prezzo energia (se l'offerta è a prezzo fisso), perdite di rete, quota fissa di vendita, accisa e IVA sono fissati dal contratto o dalla legge.
+
+### Come aggiornare, passo per passo
+
+1. Prendi l'ultima bolletta Alperia (anche in PDF dall'area clienti).
+2. Apri **Impostazioni → Dispositivi e servizi → Alperia Bolletta → Configura**.
+3. Per ogni campo che è cambiato, copia il valore dalla riga indicata nella tabella.
+4. Clicca **Invia**. I sensori si ricalcolano subito.
+
+### Controllo dopo l'aggiornamento
+
+Per verificare di aver copiato tutto bene, confronta il risultato con una bolletta già emessa: inserisci gli stessi kWh e la stessa potenza e controlla che il **Totale bolletta** coincida con quello dello Scontrino. Differenze di pochi centesimi sono normali, per via degli arrotondamenti. Il canone TV, se presente, si somma al totale a parte.
+
+### Durata del prezzo dell'energia
+
+Se la tua offerta è a **prezzo fisso**, il prezzo dell'energia resta uguale fino alla scadenza delle condizioni economiche, indicata nel *Box dell'offerta* (e nelle condizioni tecnico economiche che hai firmato). Alla scadenza le condizioni possono cambiare, per esempio con un prezzo variabile legato a un indice: in quel caso il campo **Prezzo energia F0** va aggiornato a mano di mese in mese, altrimenti la stima risulterà inesatta.
 
 ## 5. Scheda per la dashboard
 
-Nella cartella `dashboard` trovi `scheda_bolletta.yaml`, una scheda pronta con totale, costo medio e dettaglio delle voci.
+Nella cartella `dashboard` trovi `scheda_bolletta.yaml`, una scheda pronta con totale, costo medio, torta con la ripartizione dei costi e dettaglio delle voci.
+
+**Requisito:** la torta usa **ApexCharts Card**. Installala da HACS (cerca "ApexCharts Card" e scarica), poi ricarica il browser con Ctrl+F5.
 
 1. Apri la dashboard, clicca la **matita** in alto a destra e poi **Aggiungi scheda** → **Manuale**.
 2. Incolla il contenuto del file, **dopo aver cambiato i nomi delle entità** (vedi sotto), e salva.
