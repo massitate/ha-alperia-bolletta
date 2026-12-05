@@ -1,5 +1,7 @@
 # Scheda dashboard per Alperia Bolletta
 #
+# REQUISITO: la torta usa "ApexCharts Card" (si scarica da HACS, poi Ctrl+F5 nel browser).
+#
 # PRIMA DI INCOLLARLA: sostituisci i tre nomi di entità qui sotto con quelli della TUA installazione.
 # Trovi i nomi in Impostazioni -> Dispositivi e servizi -> Alperia Bolletta -> Entità
 # (clicca l'entità, poi l'ingranaggio: il nome si chiama "ID entità").
@@ -8,13 +10,9 @@
 #   TOTALE_SENZA_CANONE = sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_senza_canone_tv
 #   COSTO_MEDIO         = sensor.camera_matrimoniale_alperia_bolletta_costo_medio_al_kwh
 #
-# Usa "Trova e sostituisci" del tuo editor (o la parte "camera_matrimoniale") per cambiarli tutti insieme.
+# Usa "Trova e sostituisci" per cambiare la parte "camera_matrimoniale" in tutto il file.
 type: vertical-stack
 cards:
-  - type: heading
-    heading: Bolletta Alperia stimata
-    heading_style: title
-    icon: mdi:flash
   - type: grid
     columns: 2
     square: false
@@ -25,22 +23,52 @@ cards:
         icon: mdi:cash-multiple
         color: blue
         vertical: true
-      - type: gauge
+      - type: tile
         entity: sensor.camera_matrimoniale_alperia_bolletta_costo_medio_al_kwh
         name: Costo medio al kWh
-        min: 0
-        max: 1
-        needle: true
-        segments:
-          - from: 0
-            color: "#43a047"
-          - from: 0.3
-            color: "#fbc02d"
-          - from: 0.6
-            color: "#e53935"
-  - type: heading
-    heading: Dettaglio del mese
-    heading_style: subtitle
+        icon: mdi:currency-eur
+        color: green
+        vertical: true
+  - type: custom:apexcharts-card
+    chart_type: donut
+    header:
+      show: true
+      title: Come si divide la bolletta
+      show_states: false
+    series:
+      - entity: sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_con_canone_tv
+        attribute: quota_consumi
+        name: Consumi
+      - entity: sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_con_canone_tv
+        attribute: quota_fissa
+        name: Quota fissa
+      - entity: sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_con_canone_tv
+        attribute: quota_potenza
+        name: Potenza
+      - entity: sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_con_canone_tv
+        attribute: accise
+        name: Accise
+      - entity: sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_con_canone_tv
+        attribute: iva
+        name: IVA
+      - entity: sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_con_canone_tv
+        attribute: canone_tv
+        name: Canone TV
+    apex_config:
+      legend:
+        position: bottom
+      dataLabels:
+        enabled: true
+        formatter: |
+          EVAL: function(val) {
+            return val.toFixed(1) + "%";
+          }
+      tooltip:
+        y:
+          formatter: |
+            EVAL: function(val) {
+              return val.toFixed(2) + " €";
+            }
   - type: grid
     columns: 2
     square: false
@@ -60,3 +88,35 @@ cards:
       - type: tile
         entity: sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_con_canone_tv
         name: Quota fissa (€)
+        icon: mdi:calendar-month
+        color: teal
+        state_content: quota_fissa
+      - type: tile
+        entity: sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_con_canone_tv
+        name: Quota potenza (€)
+        icon: mdi:gauge
+        color: orange
+        state_content: quota_potenza
+      - type: tile
+        entity: sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_con_canone_tv
+        name: Accise (€)
+        icon: mdi:percent
+        color: grey
+        state_content: accise
+      - type: tile
+        entity: sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_con_canone_tv
+        name: IVA (€)
+        icon: mdi:percent
+        color: grey
+        state_content: iva
+      - type: tile
+        entity: sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_con_canone_tv
+        name: Canone TV (€)
+        icon: mdi:television
+        color: pink
+        state_content: canone_tv
+      - type: tile
+        entity: sensor.camera_matrimoniale_alperia_bolletta_bolletta_stimata_senza_canone_tv
+        name: Bolletta senza canone
+        icon: mdi:receipt-text
+        color: green
