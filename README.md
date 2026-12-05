@@ -105,7 +105,7 @@ Se la tua offerta è a **prezzo fisso**, il prezzo dell'energia resta uguale fin
 
 ## 5. Scheda per la dashboard
 
-Nella cartella `dashboard` trovi `scheda_bolletta.yaml`, una scheda pronta con totale, costo medio, torta con la ripartizione dei costi e dettaglio delle voci.
+![Grafico a torta della bolletta](https://raw.githubusercontent.com/massitate/ha-alperia-bolletta/main/docs/grafico%20a%20torta%20.jpg)
 
 **Requisito:** la torta usa **ApexCharts Card**. Installala da HACS (cerca "ApexCharts Card" e scarica), poi ricarica il browser con Ctrl+F5.
 
