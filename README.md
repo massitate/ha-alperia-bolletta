@@ -67,7 +67,7 @@ La posizione delle pagine può cambiare da una bolletta all'altra: cerca i titol
 | **Prezzo energia F0 (€/kWh)** | *Spesa per la vendita di energia elettrica* → *quota per consumi* → riga **"Prezzo fisso - F0"** | Fisso per tutta la durata del contratto, se l'offerta è a prezzo fisso. Se l'offerta è variabile va aggiornato ogni mese |
 | **Perdite di rete** | Stessa sezione, riga **"Prezzo Perdite di rete - Prezzo fisso - F0"**: la quantità è una percentuale dei kWh (0,10 = 10%) | Non cambia: è fissata dal contratto |
 | **Dispacciamento (€/kWh)** | Stessa sezione, riga **"Art. 48 TIV (corrispettivo a copertura dei costi di dispacciamento e approvvigionamento della capacità) - F0"**. Lo stesso valore è nel *Box dell'offerta*, alla voce "prezzo dispacciamento F0" | **Cambia ogni mese** |
-| **Rete + oneri, quota consumi (€/kWh)** | Scontrino, riga **"di cui spese per la rete e gli oneri generali di sistema"** sotto *Quota Consumi*, colonna Prezzo medio | Cambia quando ARERA aggiorna le tariffe |
+| **Rete + oneri, quota consumi (€/kWh)** | Somma dei costi unitari delle righe *Variabile*: **T3 DIS**, **UC3**, **UC6** (*Spesa per la rete*) e **ARIM**, **ASOS** (*Oneri generali di sistema*) | Cambia quando ARERA aggiorna le tariffe |
 | **Quota fissa vendita (€/mese)** | *Spesa per la vendita di energia elettrica* → *quota fissa* → riga **"Oneri CVS"** | Fissa per la durata del contratto |
 | **Quota fissa rete (€/mese)** | *Spesa per la rete* → *quota fissa* → riga **"T1 DIS - Fissa"** | Cambia quando ARERA aggiorna le tariffe |
 | **Quota potenza (€/kW al mese)** | Scontrino, **"Quota Potenza"**, colonna Prezzo medio (€/kW) | Cambia quando ARERA aggiorna le tariffe |
@@ -76,7 +76,7 @@ La posizione delle pagine può cambiare da una bolletta all'altra: cerca i titol
 | **Canone TV (€ a rata)** | **"Canone di abbonamento alla televisione per uso privato"** (tra gli *Altri addebiti*) | Cambia solo se cambia l'importo del canone |
 | **Rate canone TV** | Non è nella bolletta: il canone si paga in 10 rate, da gennaio a ottobre | Non cambia |
 
-**Nota su "Rete + oneri, quota consumi":** in bolletta non c'è un solo prezzo, ma più righe separate (*T3 DIS*, *UC3*, *UC6* nella *Spesa per la rete*, e *ARIM*, *ASOS* negli *Oneri generali di sistema*). Il valore da usare è quello già riassunto nello Scontrino, nella riga "di cui spese per la rete e gli oneri generali di sistema". Se invece sommi tu le righe, il risultato può differire all'ultima cifra, perché la bolletta arrotonda ogni riga al centesimo.
+**Nota su "Rete + oneri, quota consumi":** nello Scontrino, alla riga "di cui spese per la rete e gli oneri generali di sistema", c'è anche un *Prezzo medio*, ma è il totale delle righe (ognuna arrotondata al centesimo) diviso i kWh: dipende dai kWh di quella bolletta e con pochi consumi si allontana dal valore vero. Esempio di ottobre 2026: con 83 kWh il prezzo medio è 0,048072, la somma dei costi unitari 0,011900 + 0,002760 + 0,000070 + 0,001638 + 0,031515 = **0,047883**, uguale per tutti perché sono tariffe ARERA. La somma dà al massimo pochi centesimi di scarto in qualunque mese; il prezzo medio può sbagliare di più nei mesi con consumi molto diversi.
 
 ### Le voci che cambiano davvero
 
