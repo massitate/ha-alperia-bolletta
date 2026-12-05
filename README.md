@@ -1,4 +1,5 @@
 # Alperia Bolletta per Home Assistant
+![Scheda della dashboard](https://raw.githubusercontent.com/massitate/ha-alperia-bolletta/main/docs/scheda.png)
 
 Integrazione personalizzata che **stima la bolletta mensile dell'elettricità Alperia** (mercato libero, offerta *Smile Easy Summer*) a partire dai kWh prelevati dalla rete nel mese. Usa le stesse formule del foglio di calcolo: quota consumi, quota fissa, quota potenza, accise, IVA e canone TV.
 
