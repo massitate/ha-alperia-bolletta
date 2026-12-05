@@ -5,10 +5,13 @@ from datetime import datetime
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import ATTR_UNIT_OF_MEASUREMENT, UnitOfEnergy
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.event import async_track_state_change_event, async_track_time_change
 from homeassistant.util import dt as dt_util
+from homeassistant.util.unit_conversion import EnergyConverter
 
 from .calc import compute_bill
 from .const import CONF_SOURCE, DEFAULTS, DOMAIN
@@ -50,8 +53,12 @@ class AlperiaSensor(SensorEntity):
         source = self._params[CONF_SOURCE]
         state = self.hass.states.get(source)
         try:
-            kwh = float(state.state)
-        except (AttributeError, TypeError, ValueError):
+            kwh = EnergyConverter.convert(
+                float(state.state),
+                state.attributes.get(ATTR_UNIT_OF_MEASUREMENT, UnitOfEnergy.KILO_WATT_HOUR),
+                UnitOfEnergy.KILO_WATT_HOUR,
+            )
+        except (AttributeError, TypeError, ValueError, HomeAssistantError):
             self._bill = {}
         else:
             self._bill = compute_bill(kwh, dt_util.now().month, self._params)
