@@ -13,7 +13,12 @@ def _r0(value: float) -> int:
 
 
 def compute_bill(kwh: float, month: int, p: dict) -> dict:
-    """Stima la bolletta di un mese con i parametri tariffari p (chiavi di const.DEFAULTS)."""
+    """Stima la bolletta di un mese con i parametri tariffari p (chiavi di const.DEFAULTS).
+
+    La bolletta fattura i kWh arrotondati all'intero (82,90 kWh letti -> 83 kWh in tutte
+    le righe), quindi il calcolo parte dallo stesso valore.
+    """
+    kwh = _r0(kwh)
     energia = _r2(kwh * p["energy_price"])
     perdite = _r2(_r0(kwh * p["loss_pct"]) * p["energy_price"])
     dispacc = _r2(kwh * p["dispatch_price"])
